@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-mcp-toolkit",
+  "title": "UnlimitedBD MCP Toolkit",
+  "summary": "Expose three existing UnlimitedBD Labs retrieval and context utilities as read-only MCP tools over local standard input and output.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py",
+    "inputs": "Caller-provided ranked lists, source/index digests, or context-budget records; each tool validates bounded inputs.",
+    "outputs": "Structured JSON results from reciprocal rank fusion, index freshness checks, and context packing.",
+    "limitations": "Local stdio only. No model calls, retrieval of private documents, network access, arbitrary filesystem reads or execution tools. Input metadata and returned IDs may be sensitive. MCP tool annotations are advisory, not authorization.",
+    "tools": [
+      {
+        "name": "fuse_rankings",
+        "example_arguments": {
+          "rankings": [
+            {
+              "id": "a",
+              "documents": [
+                "x",
+                "y"
+              ]
+            },
+            {
+              "id": "b",
+              "documents": [
+                "y"
+              ]
+            }
+          ],
+          "k": 1
+        }
+      },
+      {
+        "name": "audit_index_freshness",
+        "example_arguments": {
+          "sources": [
+            {
+              "id": "a",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "indexed": [],
+          "required_model": "demo"
+        }
+      },
+      {
+        "name": "pack_context",
+        "example_arguments": {
+          "context_limit": 1000,
+          "reserved_tokens": 200,
+          "per_source_cap": 500,
+          "chunks": [
+            {
+              "id": "a",
+              "source": "s",
+              "tokens": 400,
+              "score": 10
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py",
+    "rank_fusion.py",
+    "index_freshness.py",
+    "context_packing.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "model-context-protocol",
+    "rag",
+    "ai-agents",
+    "retrieval",
+    "context-window",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#ModelContextProtocol",
+    "#Rag",
+    "#AiAgents",
+    "#Retrieval",
+    "#ContextWindow",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Expose three existing UnlimitedBD Labs retrieval and context utilities as read-only MCP tools over local standard input and output. Inputs: Caller-provided ranked lists, source/index digests, or context-budget records; each tool validates bounded inputs. Outputs: Structured JSON results from reciprocal rank fusion, index freshness checks, and context packing. Limits: Local stdio only. No model calls, retrieval of private documents, network access, arbitrary filesystem reads or execution tools. Input metadata and returned IDs may be sensitive. MCP tool annotations are advisory, not authorization.",
+  "bundled_original_sources": [
+    {
+      "file": "rank_fusion.py",
+      "origin": "reciprocal-rank-fusion",
+      "sha256": "a80b1e3024c7560d31b26f8cab7010a4d55962f33a5525baa7e9b240472b743a"
+    },
+    {
+      "file": "index_freshness.py",
+      "origin": "retrieval-index-freshness-audit",
+      "sha256": "5b203ece4659258f3062f4fb31a08c63025c41844223bfd0b1e67846e35ccef3"
+    },
+    {
+      "file": "context_packing.py",
+      "origin": "context-budget-packer",
+      "sha256": "eb049f622a67e6167f6eba21d87f0e19baf1b431d01f033a4fed45adb0b6e1b0"
+    }
+  ],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}

@@ -1,0 +1,19 @@
+# UnlimitedBD MCP Toolkit
+
+> Expose three existing UnlimitedBD Labs retrieval and context utilities as read-only MCP tools over local standard input and output.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Server](server.py)
+- [Core](core.py)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Caller-provided ranked lists, source/index digests, or context-budget records; each tool validates bounded inputs.
+
+Outputs: Structured JSON results from reciprocal rank fusion, index freshness checks, and context packing.
+
+Limits: Local stdio only. No model calls, retrieval of private documents, network access, arbitrary filesystem reads or execution tools. Input metadata and returned IDs may be sensitive. MCP tool annotations are advisory, not authorization.
